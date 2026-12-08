@@ -10,8 +10,8 @@
 
 .amot-page {
   background:
-    radial-gradient(circle at 75% 20%, rgba(39, 83, 126, 0.18), transparent 35%),
-    linear-gradient(145deg, #171c22 0%, #252b32 60%, #20262d 100%);
+          radial-gradient(circle at 75% 20%, rgba(39, 83, 126, 0.18), transparent 35%),
+          linear-gradient(145deg, #171c22 0%, #252b32 60%, #20262d 100%);
 }
 
 .amot-content {
@@ -26,7 +26,7 @@
 
 .amot-heading {
   width: min(100%, 705px);
-  margin: 0 auto 30px;
+  margin: 0 auto 20px;
   text-align: center;
 }
 
@@ -38,12 +38,11 @@
 }
 
 .amot-image-frame {
-  width: min(100%, 705px);
+  max-width: 500px;
   margin: 0 auto;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 18px;
-  background: #fff;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
 
@@ -61,7 +60,7 @@
   flex-wrap: wrap;
   gap: 12px;
   width: min(100%, 705px);
-  margin: 28px auto 0;
+  margin: 15px auto 0;
 }
 
 .amot-button {
@@ -81,11 +80,11 @@
   text-decoration: none;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   transition:
-    color 160ms ease,
-    background 160ms ease,
-    border-color 160ms ease,
-    transform 160ms ease,
-    box-shadow 160ms ease;
+          color 160ms ease,
+          background 160ms ease,
+          border-color 160ms ease,
+          transform 160ms ease,
+          box-shadow 160ms ease;
 }
 
 .amot-button:hover,
