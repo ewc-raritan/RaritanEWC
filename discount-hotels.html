@@ -6,27 +6,155 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Raritan EWC 特約旅宿專區">
   <title>特約旅宿專區｜Raritan EWC</title>
-
   <link rel="stylesheet" href="css/min/main_styles.min.css">
   <link rel="stylesheet" href="css/min/discount_hotels.min.css">
-
   <script src="js/min/header_footer_components.min.js" defer></script>
   <script src="js/min/footer_script.min.js" defer></script>
   <script src="js/min/discount_hotels.min.js" defer></script>
 </head>
 <body class="site-page">
-  <site-header></site-header>
+<site-header></site-header>
 
-  <main class="discount-hotels">
+<main class="discount-hotels">
+  <section class="hotel-hero" aria-labelledby="hotel-page-title">
+    <div class="hotel-hero__decoration" aria-hidden="true"></div>
 
-    <header class="vendor-heading">
-      <h1 id="vendor-title">特約商店</h1>
-    </header>
+    <div class="hotel-hero__content">
 
+      <h1 id="hotel-page-title" class="hotel-hero__title">
+        特約旅宿專區
+      </h1>
 
+      <div class="hotel-jump">
+        <div class="hotel-jump__heading">
+          <label class="hotel-jump__label" for="hotel-jump-button">
+            快速跳轉
+          </label>
+        </div>
 
-  </main>
+        <div id="hotel-jump-menu" class="hotel-jump__menu">
+          <button
+                  id="hotel-jump-button"
+                  class="hotel-jump__button"
+                  type="button"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="hotel-jump-options"
+                  disabled
+          >
+       <span id="hotel-jump-value" class="hotel-jump__value">
+        請選擇旅宿
+       </span>
 
-  <site-footer></site-footer>
+            <svg
+                    class="hotel-jump__arrow"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+            >
+              <path d="m7 10 5 5 5-5"></path>
+            </svg>
+          </button>
+
+          <div
+                  id="hotel-jump-options"
+                  class="hotel-jump__options"
+                  role="listbox"
+                  aria-label="特約旅宿快速跳轉"
+                  hidden
+          ></div>
+        </div>
+      </div>
+
+      <p
+              id="hotel-result-count"
+              class="hotel-hero__count"
+              aria-live="polite"
+      >
+        正在取得特約旅宿資料...
+      </p>
+    </div>
+  </section>
+
+  <section
+          id="hotel-loading"
+          class="hotel-status hotel-status--loading"
+          aria-live="polite"
+  ></section>
+
+  <section
+          id="hotel-error"
+          class="hotel-status hotel-status--error"
+          role="alert"
+          hidden
+  >
+    <div class="hotel-status__icon" aria-hidden="true">!</div>
+
+    <div class="hotel-status__content">
+      <h2 class="hotel-status__title">
+        無法取得特約旅宿資料
+      </h2>
+
+      <p class="hotel-status__message">
+        目前無法連線至資料來源，請稍後再試。
+      </p>
+
+      <button
+              id="hotel-reload"
+              class="hotel-status__button"
+              type="button"
+      >
+        重新載入
+      </button>
+    </div>
+  </section>
+
+  <section
+          id="hotel-empty"
+          class="hotel-status hotel-status--empty"
+          aria-live="polite"
+          hidden
+  >
+    <div class="hotel-status__icon" aria-hidden="true">i</div>
+
+    <div class="hotel-status__content">
+      <h2 class="hotel-status__title">
+        目前沒有特約旅宿資料
+      </h2>
+
+      <p class="hotel-status__message">
+        新的特約旅宿資訊公布後，將會顯示在此頁面。
+      </p>
+    </div>
+  </section>
+
+  <section
+          id="hotel-card-list"
+          class="hotel-card-list"
+          aria-label="特約旅宿清單"
+  ></section>
+</main>
+
+<button
+        id="hotel-back-to-top"
+        class="hotel-back-to-top"
+        type="button"
+        aria-label="回到頁面頂端"
+        title="回到頂端"
+        hidden
+>
+  <svg
+          class="hotel-back-to-top__icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+  >
+    <path d="m6 15 6-6 6 6"></path>
+  </svg>
+
+  <span class="hotel-back-to-top__text">
+  回到頂端
+ </span>
+</button>
+
+<site-footer></site-footer>
 </body>
 </html>
