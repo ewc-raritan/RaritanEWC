@@ -738,10 +738,11 @@
 }
 
 .hotel-loading__image {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
     display: block;
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
 }
 
 .hotel-loading__text {
