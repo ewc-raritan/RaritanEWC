@@ -18,7 +18,7 @@ class SiteHeader extends HTMLElement {
               <div class="nav-dropdown__menu">
                 <a href="discount-vendors.html">特約廠商專區</a>
                 <a href="discount-hotels.html">特約旅宿專區</a>
-                <a href="amot-id.html">特約電子憑證</a>
+                <a href="electronic-voucher.html">特約電子憑證</a>
                 <a href="pizza-hot.html">Pizza Hot 優惠碼</a>
                 <a href="kfc-breakfast.html">KFC 早餐優惠碼</a>
                 <a href="kfc-normal.html">KFC 正餐優惠碼</a>              
