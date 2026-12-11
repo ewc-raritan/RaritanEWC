@@ -17,7 +17,7 @@
   --voucher-card-background: rgba(57, 70, 72, 0.72);
   --voucher-card-border: rgba(182, 203, 195, 0.16);
   --voucher-accent: #78988e;
-  --voucher-image-height: 400px;
+  --voucher-image-height: 300px;
   box-sizing: border-box;
   width: 100%;
   padding: 54px 0 74px;
