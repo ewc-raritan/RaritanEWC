@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function() {
     const CONFIG = {
         selector: "[data-voucher-locked]",
         password: "legrand",
@@ -12,11 +12,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (sessionStorage.getItem(CONFIG.storageKey) === "true") {
-        unlockAllVouchers();
+        unlockAllVouchers(false);
         return;
     }
 
-    lockedCards.forEach(function (card) {
+    lockedCards.forEach(function(card) {
         createVoucherLock(card);
     });
 
@@ -72,12 +72,13 @@ document.addEventListener("DOMContentLoaded", function () {
         lock.appendChild(panel);
         imageFrame.appendChild(lock);
 
-        panel.addEventListener("submit", function (event) {
+        panel.addEventListener("submit", function(event) {
             event.preventDefault();
 
-            const value = input.value.trim().toLowerCase();
+            const inputValue = input.value.trim();
+            const value = inputValue.toLowerCase();
 
-            if (!/^[a-zA-Z]{7}$/.test(input.value.trim())) {
+            if (!/^[a-zA-Z]{7}$/.test(inputValue)) {
                 showError("請輸入七字英文");
                 return;
             }
@@ -88,11 +89,23 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            sessionStorage.setItem(CONFIG.storageKey, "true");
-            unlockAllVouchers();
+            button.disabled = true;
+            button.textContent = "載入中";
+            message.textContent = "";
+
+            unlockAllVouchers(true).then(function(success) {
+                if (success) {
+                    sessionStorage.setItem(CONFIG.storageKey, "true");
+                    return;
+                }
+
+                button.disabled = false;
+                button.textContent = "解鎖";
+                showError("清晰版圖片載入失敗，請重新整理後再試");
+            });
         });
 
-        input.addEventListener("input", function () {
+        input.addEventListener("input", function() {
             input.value = input.value.replace(/[^a-zA-Z]/g, "").slice(0, 7);
             clearError();
         });
@@ -110,25 +123,73 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    function unlockAllVouchers() {
-        lockedCards.forEach(function (card) {
+    function unlockAllVouchers(useAnimation) {
+        const tasks = lockedCards.map(function(card) {
+            return unlockVoucher(card, useAnimation);
+        });
+
+        return Promise.all(tasks).then(function(results) {
+            return results.every(function(result) {
+                return result;
+            });
+        });
+    }
+
+    function unlockVoucher(card, useAnimation) {
+        return new Promise(function(resolve) {
             const imageFrame = card.querySelector(".voucher-card__image-frame");
+            const image = card.querySelector(".voucher-card__image");
             const lock = card.querySelector(".voucher-lock");
 
-            if (!imageFrame) {
+            if (!imageFrame || !image) {
+                resolve(false);
                 return;
             }
 
-            imageFrame.classList.remove("voucher-card__image-frame--locked");
-            imageFrame.classList.add("voucher-card__image-frame--unlocked");
+            const originalSrc = image.getAttribute("data-original-src");
 
-            if (lock) {
-                lock.classList.add("voucher-lock--unlocking");
-
-                window.setTimeout(function () {
-                    lock.remove();
-                }, 350);
+            if (!originalSrc) {
+                resolve(false);
+                return;
             }
+
+            const clearImage = new Image();
+
+            clearImage.onload = function() {
+                image.classList.add("voucher-card__image--loading");
+                image.src = originalSrc;
+
+                image.addEventListener("load", function handleImageLoad() {
+                    image.removeEventListener("load", handleImageLoad);
+                    image.classList.remove("voucher-card__image--loading");
+                    imageFrame.classList.remove("voucher-card__image-frame--locked");
+                    imageFrame.classList.add("voucher-card__image-frame--unlocked");
+
+                    if (lock) {
+                        if (useAnimation) {
+                            lock.classList.add("voucher-lock--unlocking");
+
+                            window.setTimeout(function() {
+                                lock.remove();
+                            }, 350);
+                        } else {
+                            lock.remove();
+                        }
+                    }
+
+                    resolve(true);
+                });
+
+                if (image.complete) {
+                    image.dispatchEvent(new Event("load"));
+                }
+            };
+
+            clearImage.onerror = function() {
+                resolve(false);
+            };
+
+            clearImage.src = originalSrc;
         });
     }
 });
