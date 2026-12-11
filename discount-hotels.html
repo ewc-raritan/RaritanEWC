@@ -20,57 +20,87 @@
     <div class="hotel-hero__decoration" aria-hidden="true"></div>
 
     <div class="hotel-hero__content">
+      <h1 id="hotel-page-title" class="hotel-hero__title">特約旅宿專區</h1>
 
-      <h1 id="hotel-page-title" class="hotel-hero__title">
-        特約旅宿專區
-      </h1>
       <p>若小卡無顯示合約書按鈕，表示合約書保密，請至福委會SharePoint查閱。</p>
 
-      <div class="hotel-jump">
-        <div class="hotel-jump__heading">
-          <label class="hotel-jump__label" for="hotel-jump-button">
-            快速跳轉
-          </label>
+      <div class="hotel-tools">
+        <div class="hotel-tool hotel-tool--jump">
+          <div class="hotel-tool__heading">
+            <label class="hotel-tool__label" for="hotel-jump-button">快速跳轉</label>
+          </div>
+
+          <div id="hotel-jump-menu" class="hotel-jump__menu">
+            <button
+                    id="hotel-jump-button"
+                    class="hotel-jump__button"
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="hotel-jump-options"
+                    disabled
+            >
+              <span id="hotel-jump-value" class="hotel-jump__value">請選擇旅宿</span>
+
+              <svg
+                      class="hotel-jump__arrow"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+              >
+                <path d="m7 10 5 5 5-5"></path>
+              </svg>
+            </button>
+
+            <div
+                    id="hotel-jump-options"
+                    class="hotel-jump__options"
+                    role="listbox"
+                    aria-label="特約旅宿快速跳轉"
+                    hidden
+            ></div>
+          </div>
         </div>
 
-        <div id="hotel-jump-menu" class="hotel-jump__menu">
-          <button
-                  id="hotel-jump-button"
-                  class="hotel-jump__button"
-                  type="button"
-                  aria-haspopup="listbox"
-                  aria-expanded="false"
-                  aria-controls="hotel-jump-options"
-                  disabled
-          >
-       <span id="hotel-jump-value" class="hotel-jump__value">
-        請選擇旅宿
-       </span>
+        <div class="hotel-tool hotel-tool--search">
+          <div class="hotel-tool__heading">
+            <label class="hotel-tool__label" for="hotel-address-search">地址搜尋</label>
+          </div>
 
-            <svg
-                    class="hotel-jump__arrow"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
+          <div class="hotel-search">
+            <input
+                    id="hotel-address-search"
+                    class="hotel-search__input"
+                    type="search"
+                    placeholder="請輸入地址關鍵字"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-describedby="hotel-address-search-status"
+                    disabled
             >
-              <path d="m7 10 5 5 5-5"></path>
-            </svg>
-          </button>
 
-          <div
-                  id="hotel-jump-options"
-                  class="hotel-jump__options"
-                  role="listbox"
-                  aria-label="特約旅宿快速跳轉"
-                  hidden
-          ></div>
+            <button
+                    id="hotel-address-search-clear"
+                    class="hotel-search__clear"
+                    type="button"
+                    aria-label="清除地址搜尋"
+                    title="清除地址搜尋"
+                    hidden
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 7 10 10M17 7 7 17"></path>
+              </svg>
+            </button>
+          </div>
+
+          <span
+                  id="hotel-address-search-status"
+                  class="hotel-search__status"
+                  aria-live="polite"
+          ></span>
         </div>
       </div>
 
-      <p
-              id="hotel-result-count"
-              class="hotel-hero__count"
-              aria-live="polite"
-      >
+      <p id="hotel-result-count" class="hotel-hero__count" aria-live="polite">
         正在取得特約旅宿資料...
       </p>
     </div>
@@ -91,19 +121,13 @@
     <div class="hotel-status__icon" aria-hidden="true">!</div>
 
     <div class="hotel-status__content">
-      <h2 class="hotel-status__title">
-        無法取得特約旅宿資料
-      </h2>
+      <h2 class="hotel-status__title">無法取得特約旅宿資料</h2>
 
       <p class="hotel-status__message">
         目前無法連線至資料來源，請稍後再試。
       </p>
 
-      <button
-              id="hotel-reload"
-              class="hotel-status__button"
-              type="button"
-      >
+      <button id="hotel-reload" class="hotel-status__button" type="button">
         重新載入
       </button>
     </div>
@@ -118,12 +142,27 @@
     <div class="hotel-status__icon" aria-hidden="true">i</div>
 
     <div class="hotel-status__content">
-      <h2 class="hotel-status__title">
-        目前沒有特約旅宿資料
-      </h2>
+      <h2 class="hotel-status__title">目前沒有特約旅宿資料</h2>
 
       <p class="hotel-status__message">
         新的特約旅宿資訊公布後，將會顯示在此頁面。
+      </p>
+    </div>
+  </section>
+
+  <section
+          id="hotel-search-empty"
+          class="hotel-status hotel-status--empty"
+          aria-live="polite"
+          hidden
+  >
+    <div class="hotel-status__icon" aria-hidden="true">i</div>
+
+    <div class="hotel-status__content">
+      <h2 class="hotel-status__title">找不到符合地址的旅宿</h2>
+
+      <p class="hotel-status__message">
+        請嘗試其他縣市、區域、道路或地址關鍵字。
       </p>
     </div>
   </section>
@@ -151,9 +190,7 @@
     <path d="m6 15 6-6 6 6"></path>
   </svg>
 
-  <span class="hotel-back-to-top__text">
-  回到頂端
- </span>
+  <span class="hotel-back-to-top__text">回到頂端</span>
 </button>
 
 <site-footer></site-footer>
