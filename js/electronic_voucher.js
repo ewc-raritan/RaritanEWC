@@ -1,0 +1,134 @@
+document.addEventListener("DOMContentLoaded", function () {
+    const CONFIG = {
+        selector: "[data-voucher-locked]",
+        password: "legrand",
+        storageKey: "raritan-ewc-voucher-unlocked"
+    };
+
+    const lockedCards = Array.from(document.querySelectorAll(CONFIG.selector));
+
+    if (lockedCards.length === 0) {
+        return;
+    }
+
+    if (sessionStorage.getItem(CONFIG.storageKey) === "true") {
+        unlockAllVouchers();
+        return;
+    }
+
+    lockedCards.forEach(function (card) {
+        createVoucherLock(card);
+    });
+
+    function createVoucherLock(card) {
+        const imageFrame = card.querySelector(".voucher-card__image-frame");
+
+        if (!imageFrame || imageFrame.querySelector(".voucher-lock")) {
+            return;
+        }
+
+        imageFrame.classList.add("voucher-card__image-frame--locked");
+
+        const lock = document.createElement("div");
+        lock.className = "voucher-lock";
+
+        const panel = document.createElement("form");
+        panel.className = "voucher-lock__panel";
+        panel.setAttribute("novalidate", "");
+
+        const title = document.createElement("p");
+        title.className = "voucher-lock__title";
+        title.textContent = "此電子憑證已鎖定";
+
+        const description = document.createElement("p");
+        description.className = "voucher-lock__description";
+        description.textContent = "輸入集團英文名（七字母）解鎖";
+
+        const inputGroup = document.createElement("div");
+        inputGroup.className = "voucher-lock__input-group";
+
+        const input = document.createElement("input");
+        input.className = "voucher-lock__input";
+        input.type = "text";
+        input.inputMode = "text";
+        input.autocomplete = "off";
+        input.autocapitalize = "none";
+        input.spellcheck = false;
+        input.maxLength = 7;
+        input.placeholder = "請輸入七字英文";
+        input.setAttribute("aria-label", "集團英文名稱");
+
+        const button = document.createElement("button");
+        button.className = "voucher-lock__button";
+        button.type = "submit";
+        button.textContent = "解鎖";
+
+        const message = document.createElement("p");
+        message.className = "voucher-lock__message";
+        message.setAttribute("aria-live", "polite");
+
+        inputGroup.append(input, button);
+        panel.append(title, description, inputGroup, message);
+        lock.appendChild(panel);
+        imageFrame.appendChild(lock);
+
+        panel.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const value = input.value.trim().toLowerCase();
+
+            if (!/^[a-zA-Z]{7}$/.test(input.value.trim())) {
+                showError("請輸入七字英文");
+                return;
+            }
+
+            if (value !== CONFIG.password) {
+                showError("集團英文名稱不正確，請重新輸入");
+                input.select();
+                return;
+            }
+
+            sessionStorage.setItem(CONFIG.storageKey, "true");
+            unlockAllVouchers();
+        });
+
+        input.addEventListener("input", function () {
+            input.value = input.value.replace(/[^a-zA-Z]/g, "").slice(0, 7);
+            clearError();
+        });
+
+        function showError(text) {
+            message.textContent = text;
+            input.classList.add("voucher-lock__input--error");
+            input.setAttribute("aria-invalid", "true");
+        }
+
+        function clearError() {
+            message.textContent = "";
+            input.classList.remove("voucher-lock__input--error");
+            input.removeAttribute("aria-invalid");
+        }
+    }
+
+    function unlockAllVouchers() {
+        lockedCards.forEach(function (card) {
+            const imageFrame = card.querySelector(".voucher-card__image-frame");
+            const lock = card.querySelector(".voucher-lock");
+
+            if (!imageFrame) {
+                return;
+            }
+
+            imageFrame.classList.remove("voucher-card__image-frame--locked");
+            imageFrame.classList.add("voucher-card__image-frame--unlocked");
+
+            if (lock) {
+                lock.classList.add("voucher-lock--unlocking");
+
+                window.setTimeout(function () {
+                    lock.remove();
+                }, 350);
+            }
+        });
+    }
+});

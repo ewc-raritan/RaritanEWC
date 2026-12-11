@@ -157,6 +157,205 @@
   object-fit: contain;
 }
 
+.voucher-card__image-frame {
+  position: relative;
+}
+
+.voucher-card__image-frame--locked {
+  user-select: none;
+}
+
+.voucher-card__image-frame--locked .voucher-card__image {
+  filter: blur(18px) saturate(0.75);
+  transform: scale(1.04);
+}
+
+.voucher-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  border-radius: inherit;
+  background:
+          repeating-linear-gradient(
+                  45deg,
+                  rgba(24, 34, 36, 0.34) 0,
+                  rgba(24, 34, 36, 0.34) 18px,
+                  rgba(76, 96, 91, 0.34) 18px,
+                  rgba(76, 96, 91, 0.34) 36px
+          );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+          opacity 0.35s ease,
+          visibility 0.35s ease;
+}
+
+.voucher-lock::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(15, 23, 25, 0.36);
+  content: "";
+}
+
+.voucher-lock__panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 390px);
+  padding: 24px;
+  border: 1px solid rgba(220, 234, 228, 0.22);
+  border-radius: 16px;
+  background: rgba(29, 40, 42, 0.88);
+  box-shadow: 0 16px 38px rgba(2, 8, 9, 0.34);
+  text-align: center;
+}
+
+.voucher-lock__title {
+  margin: 0;
+  color: #e4efea;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.voucher-lock__description {
+  margin: 8px 0 17px;
+  color: #becdc7;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.voucher-lock__input-group {
+  display: flex;
+  gap: 9px;
+}
+
+.voucher-lock__input {
+  min-width: 0;
+  height: 43px;
+  flex: 1;
+  padding: 0 13px;
+  border: 1px solid rgba(190, 211, 203, 0.3);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(13, 21, 23, 0.75);
+  color: #eef5f2;
+  font: inherit;
+  transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+}
+
+.voucher-lock__input::placeholder {
+  color: #899a94;
+}
+
+.voucher-lock__input:focus {
+  border-color: #8eb3a7;
+  box-shadow: 0 0 0 3px rgba(126, 164, 152, 0.18);
+}
+
+.voucher-lock__input--error {
+  border-color: #d48e8e;
+}
+
+.voucher-lock__button {
+  min-width: 76px;
+  height: 43px;
+  padding: 0 16px;
+  border: 1px solid rgba(190, 216, 207, 0.34);
+  border-radius: 10px;
+  background: #698f83;
+  color: #f5faf8;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+          background-color 0.2s ease,
+          transform 0.2s ease;
+}
+
+.voucher-lock__button:hover {
+  background: #78a094;
+}
+
+.voucher-lock__button:active {
+  transform: translateY(1px);
+}
+
+.voucher-lock__button:focus-visible {
+  outline: 3px solid rgba(151, 194, 180, 0.38);
+  outline-offset: 2px;
+}
+
+.voucher-lock__message {
+  min-height: 1.4em;
+  margin: 9px 0 0;
+  color: #e5a5a5;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.voucher-lock--unlocking {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.voucher-card__image-frame--unlocked .voucher-card__image {
+  filter: none;
+  transform: none;
+  transition:
+          filter 0.4s ease,
+          transform 0.4s ease;
+}
+
+@media (max-width: 600px) {
+  .voucher-lock {
+    padding: 13px;
+  }
+
+  .voucher-lock__panel {
+    padding: 18px 14px;
+  }
+
+  .voucher-lock__title {
+    font-size: 1.05rem;
+  }
+
+  .voucher-lock__description {
+    margin: 6px 0 13px;
+    font-size: 0.86rem;
+  }
+
+  .voucher-lock__input-group {
+    gap: 7px;
+  }
+
+  .voucher-lock__input {
+    height: 40px;
+    padding: 0 10px;
+    font-size: 0.88rem;
+  }
+
+  .voucher-lock__button {
+    min-width: 66px;
+    height: 40px;
+    padding: 0 12px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voucher-lock,
+  .voucher-card__image {
+    transition: none;
+  }
+}
+
 @media (max-width: 800px) {
   .voucher-page {
     --voucher-page-width: calc(100% - 24px);
