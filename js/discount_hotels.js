@@ -1,7 +1,7 @@
 const DISCOUNT_HOTEL_API_URL =
     "https://script.google.com/macros/s/AKfycby4ZEOWazCWdgdVKO33Jsxz0HT0W1T1tiOoJU_pW3als2ARUNDOrTTcvGip1HZybiIDtg/exec?api=DISCOUNT_HOTEL";
 const DISCOUNT_HOTEL_API_URL_BK =
-    "https://script.google.com/macros/s/AKfycby4ZEOWazCWdgdVKO33Jsxz0HT0W1T1tiOoJU_pW3als2ARUNDOrTTcvGip1HZybiIDtg/exec?api=DISCOUNT_HOTEL";
+    "https://script.google.com/macros/s/AKfycbzApcrcbGcv5sM6o857xlJXzqp_yFg18VPKIVOShRzCeRouhqrK3Q5tgMHG3yXqZN91Pw/exec?api=DISCOUNT_HOTEL";
 const HOTEL_CACHE_KEY = "discount_hotel_cache_v2";
 const HOTEL_CACHE_TIME_KEY = "discount_hotel_cache_time_v2";
 const HOTEL_CACHE_DURATION = 30 * 60 * 1000;
