@@ -16,28 +16,63 @@
 </head>
 
 <body class="site-page">
+
 <site-header></site-header>
 
 <main class="voucher-page">
     <section class="voucher-content" aria-labelledby="voucher-page-title">
+
         <header class="voucher-page-heading">
             <h1 id="voucher-page-title">特約電子憑證</h1>
             <p>使用特約服務時，請依合作廠商要求出示對應憑證。</p>
         </header>
 
+        <section class="voucher-unlock" aria-labelledby="voucher-unlock-title">
+            <form class="voucher-unlock__panel" id="voucher-unlock-form" novalidate>
+                <h2 class="voucher-unlock__title" id="voucher-unlock-title">解鎖電子憑證</h2>
+                <p class="voucher-unlock__description">輸入集團英文名（七字母），即可解鎖下方所有電子憑證。</p>
+
+                <div class="voucher-unlock__input-group">
+                    <input
+                            class="voucher-unlock__input"
+                            id="voucher-unlock-input"
+                            type="text"
+                            inputmode="text"
+                            autocomplete="off"
+                            autocapitalize="none"
+                            spellcheck="false"
+                            maxlength="7"
+                            placeholder="請輸入英文小寫"
+                            aria-label="集團英文名稱"
+                            aria-describedby="voucher-unlock-message"
+                    >
+                    <button class="voucher-unlock__button" id="voucher-unlock-button" type="submit">
+                        解鎖全部
+                    </button>
+                </div>
+
+                <p class="voucher-unlock__message" id="voucher-unlock-message" aria-live="polite"></p>
+            </form>
+
+            <div class="voucher-unlock__success" id="voucher-unlock-success" role="status" hidden>
+                所有電子憑證已解鎖
+            </div>
+        </section>
+
         <div class="voucher-list">
-            <article class="voucher-card">
+
+            <article class="voucher-card" data-voucher-locked>
                 <header class="voucher-card__heading">
                     <h2>AMOT 電子憑證</h2>
-                    <p>無期限</p>
+                    <p>合作期限：永久</p>
                 </header>
-
 
                 <figure class="voucher-card__figure">
                     <div class="voucher-card__image-frame">
                         <img
                                 class="voucher-card__image"
-                                src="assets/img/AMOT_ev.webp"
+                                src="assets/img/AMOT_ev_blur.webp"
+                                data-original-src="assets/img/AMOT_ev.webp"
                                 alt="AMOT 電子憑證"
                                 width="705"
                                 height="400"
@@ -51,7 +86,7 @@
             <article class="voucher-card" data-voucher-locked>
                 <header class="voucher-card__heading">
                     <h2>遠雄海洋公園 電子憑證</h2>
-                    <p>至2027/12/31</p>
+                    <p>合作期限：2027/12/31</p>
                 </header>
 
                 <figure class="voucher-card__figure">
@@ -73,7 +108,7 @@
             <article class="voucher-card" data-voucher-locked>
                 <header class="voucher-card__heading">
                     <h2>手舞足道 電子憑證</h2>
-                    <p>至2027/10/31</p>
+                    <p>合作期限：2027/10/31</p>
                 </header>
 
                 <figure class="voucher-card__figure">
@@ -92,11 +127,11 @@
                 </figure>
             </article>
 
-
         </div>
     </section>
 </main>
 
 <site-footer></site-footer>
+
 </body>
 </html>

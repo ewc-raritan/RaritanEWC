@@ -6,126 +6,102 @@ document.addEventListener("DOMContentLoaded", function() {
     };
 
     const lockedCards = Array.from(document.querySelectorAll(CONFIG.selector));
+    const form = document.getElementById("voucher-unlock-form");
+    const input = document.getElementById("voucher-unlock-input");
+    const button = document.getElementById("voucher-unlock-button");
+    const message = document.getElementById("voucher-unlock-message");
+    const successPanel = document.getElementById("voucher-unlock-success");
 
-    if (lockedCards.length === 0) {
+    if (
+        lockedCards.length === 0 ||
+        !form ||
+        !input ||
+        !button ||
+        !message ||
+        !successPanel
+    ) {
         return;
     }
 
     if (sessionStorage.getItem(CONFIG.storageKey) === "true") {
-        unlockAllVouchers(false);
-        return;
+        setLoadingState(true);
+
+        unlockAllVouchers().then(function(success) {
+            if (success) {
+                showUnlockedState();
+                return;
+            }
+
+            sessionStorage.removeItem(CONFIG.storageKey);
+            setLoadingState(false);
+            showError("清晰版圖片載入失敗，請重新整理後再試");
+        });
     }
 
-    lockedCards.forEach(function(card) {
-        createVoucherLock(card);
-    });
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
 
-    function createVoucherLock(card) {
-        const imageFrame = card.querySelector(".voucher-card__image-frame");
+        const inputValue = input.value.trim();
+        const value = inputValue.toLowerCase();
 
-        if (!imageFrame || imageFrame.querySelector(".voucher-lock")) {
+        if (!/^[a-zA-Z]{7}$/.test(inputValue)) {
+            showError("請輸入七字英文");
             return;
         }
 
-        imageFrame.classList.add("voucher-card__image-frame--locked");
+        if (value !== CONFIG.password) {
+            showError("集團英文名稱不正確，請重新輸入");
+            input.select();
+            return;
+        }
 
-        const lock = document.createElement("div");
-        lock.className = "voucher-lock";
+        clearError();
+        setLoadingState(true);
 
-        const panel = document.createElement("form");
-        panel.className = "voucher-lock__panel";
-        panel.setAttribute("novalidate", "");
-
-        const title = document.createElement("p");
-        title.className = "voucher-lock__title";
-        title.textContent = "此電子憑證已鎖定";
-
-        const description = document.createElement("p");
-        description.className = "voucher-lock__description";
-        description.textContent = "輸入集團英文名（七字母）解鎖";
-
-        const inputGroup = document.createElement("div");
-        inputGroup.className = "voucher-lock__input-group";
-
-        const input = document.createElement("input");
-        input.className = "voucher-lock__input";
-        input.type = "text";
-        input.inputMode = "text";
-        input.autocomplete = "off";
-        input.autocapitalize = "none";
-        input.spellcheck = false;
-        input.maxLength = 7;
-        input.placeholder = "請輸入七字英文";
-        input.setAttribute("aria-label", "集團英文名稱");
-
-        const button = document.createElement("button");
-        button.className = "voucher-lock__button";
-        button.type = "submit";
-        button.textContent = "解鎖";
-
-        const message = document.createElement("p");
-        message.className = "voucher-lock__message";
-        message.setAttribute("aria-live", "polite");
-
-        inputGroup.append(input, button);
-        panel.append(title, description, inputGroup, message);
-        lock.appendChild(panel);
-        imageFrame.appendChild(lock);
-
-        panel.addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            const inputValue = input.value.trim();
-            const value = inputValue.toLowerCase();
-
-            if (!/^[a-zA-Z]{7}$/.test(inputValue)) {
-                showError("請輸入七字英文");
+        unlockAllVouchers().then(function(success) {
+            if (success) {
+                sessionStorage.setItem(CONFIG.storageKey, "true");
+                showUnlockedState();
                 return;
             }
 
-            if (value !== CONFIG.password) {
-                showError("集團英文名稱不正確，請重新輸入");
-                input.select();
-                return;
-            }
-
-            button.disabled = true;
-            button.textContent = "載入中";
-            message.textContent = "";
-
-            unlockAllVouchers(true).then(function(success) {
-                if (success) {
-                    sessionStorage.setItem(CONFIG.storageKey, "true");
-                    return;
-                }
-
-                button.disabled = false;
-                button.textContent = "解鎖";
-                showError("清晰版圖片載入失敗，請重新整理後再試");
-            });
+            setLoadingState(false);
+            showError("清晰版圖片載入失敗，請重新整理後再試");
         });
+    });
 
-        input.addEventListener("input", function() {
-            input.value = input.value.replace(/[^a-zA-Z]/g, "").slice(0, 7);
-            clearError();
-        });
+    input.addEventListener("input", function() {
+        input.value = input.value.replace(/[^a-zA-Z]/g, "").slice(0, 7);
+        clearError();
+    });
 
-        function showError(text) {
-            message.textContent = text;
-            input.classList.add("voucher-lock__input--error");
-            input.setAttribute("aria-invalid", "true");
-        }
-
-        function clearError() {
-            message.textContent = "";
-            input.classList.remove("voucher-lock__input--error");
-            input.removeAttribute("aria-invalid");
-        }
+    function showError(text) {
+        message.textContent = text;
+        input.classList.add("voucher-unlock__input--error");
+        input.setAttribute("aria-invalid", "true");
     }
 
-    function unlockAllVouchers(useAnimation) {
+    function clearError() {
+        message.textContent = "";
+        input.classList.remove("voucher-unlock__input--error");
+        input.removeAttribute("aria-invalid");
+    }
+
+    function setLoadingState(isLoading) {
+        input.disabled = isLoading;
+        button.disabled = isLoading;
+        button.textContent = isLoading ? "載入中" : "解鎖全部";
+    }
+
+    function showUnlockedState() {
+        form.hidden = true;
+        form.style.display = "none";
+        successPanel.hidden = false;
+    }
+
+    function unlockAllVouchers() {
         const tasks = lockedCards.map(function(card) {
-            return unlockVoucher(card, useAnimation);
+            return unlockVoucher(card);
         });
 
         return Promise.all(tasks).then(function(results) {
@@ -135,11 +111,10 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    function unlockVoucher(card, useAnimation) {
+    function unlockVoucher(card) {
         return new Promise(function(resolve) {
             const imageFrame = card.querySelector(".voucher-card__image-frame");
             const image = card.querySelector(".voucher-card__image");
-            const lock = card.querySelector(".voucher-lock");
 
             if (!imageFrame || !image) {
                 resolve(false);
@@ -153,35 +128,37 @@ document.addEventListener("DOMContentLoaded", function() {
                 return;
             }
 
+            if (image.getAttribute("src") === originalSrc && image.complete && image.naturalWidth > 0) {
+                imageFrame.classList.remove("voucher-card__image-frame--locked");
+                resolve(true);
+                return;
+            }
+
             const clearImage = new Image();
 
             clearImage.onload = function() {
-                image.classList.add("voucher-card__image--loading");
+                image.onload = function() {
+                    image.onload = null;
+                    image.onerror = null;
+
+                    imageFrame.classList.remove("voucher-card__image-frame--locked");
+                    resolve(true);
+                };
+
+                image.onerror = function() {
+                    image.onload = null;
+                    image.onerror = null;
+                    resolve(false);
+                };
+
                 image.src = originalSrc;
 
-                image.addEventListener("load", function handleImageLoad() {
-                    image.removeEventListener("load", handleImageLoad);
-                    image.classList.remove("voucher-card__image--loading");
-                    imageFrame.classList.remove("voucher-card__image-frame--locked");
-                    imageFrame.classList.add("voucher-card__image-frame--unlocked");
-
-                    if (lock) {
-                        if (useAnimation) {
-                            lock.classList.add("voucher-lock--unlocking");
-
-                            window.setTimeout(function() {
-                                lock.remove();
-                            }, 350);
-                        } else {
-                            lock.remove();
-                        }
-                    }
-
-                    resolve(true);
-                });
-
                 if (image.complete) {
-                    image.dispatchEvent(new Event("load"));
+                    if (image.naturalWidth > 0) {
+                        image.onload();
+                    } else {
+                        image.onerror();
+                    }
                 }
             };
 
