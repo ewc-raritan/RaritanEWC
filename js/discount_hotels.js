@@ -324,14 +324,24 @@ function toggleHotelJumpMenu() {
 
 function openHotelJumpMenu() {
     const options = getHotelJumpOptions();
+
     if (!options.length) return;
+
+    updateHotelJumpMenuHeight();
+
     hotelElements.jumpOptions.hidden = false;
     hotelElements.jumpButton.setAttribute("aria-expanded", "true");
-    const focusOption = options.find(option => option.getAttribute("aria-selected") === "true") ||
-        options[0];
+
+    const focusOption =
+        options.find(option =>
+            option.getAttribute("aria-selected") === "true"
+        ) || options[0];
+
     focusOption.focus();
+
     focusOption.scrollIntoView({
-        block: "nearest"
+        block: "nearest",
+        inline: "nearest"
     });
 }
 
@@ -714,4 +724,27 @@ function setHotelState(state) {
         hotelElements.list.replaceChildren();
         hotelElements.count.textContent = "特約旅宿資料載入失敗";
     }
+}
+
+function updateHotelJumpMenuHeight() {
+    const menu = hotelElements.jumpMenu;
+    const options = hotelElements.jumpOptions;
+
+    if (!menu || !options) return;
+
+    const rect = menu.getBoundingClientRect();
+
+    const viewportHeight = window.innerHeight;
+    const bottomGap = 16;
+    const menuGap = 8;
+
+    const availableHeight = Math.max(
+        0,
+        viewportHeight - rect.bottom - bottomGap - menuGap
+    );
+
+    options.style.setProperty(
+        "--hotel-jump-available-height",
+        `${availableHeight}px`
+    );
 }
