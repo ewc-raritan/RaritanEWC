@@ -435,27 +435,27 @@ body {
 }
 
 .service-card--vendors {
-    background: #F4A7B9;
+    background: #fffcc5;
 }
 
 .service-card--charity {
-    background-color: #FFBA84;
+    background-color: #ffc5d5;
 }
 
 .service-card--identity {
-    background-color: #E1A679;
+    background-color: #dfdbff;
 }
 
 .service-card--pizza {
-    background-color: #78C2C4;
+    background-color: #bce9ff;
 }
 
 .service-card--breakfast {
-    background-color: #7DB9DE;
+    background-color: #eeffd8;
 }
 
 .service-card--meal {
-    background-color: #81C7D4;
+    background-color: #c6f4cf;
 }
 
 .site-footer {
