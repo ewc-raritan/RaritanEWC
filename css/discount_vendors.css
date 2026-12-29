@@ -1,4 +1,6 @@
-[hidden] { display: none !important; }
+[hidden] {
+  display: none !important;
+}
 
 .site-page {
   display: flex;
@@ -6,7 +8,9 @@
   min-height: 100vh;
 }
 
-.site-page main { flex: 1; }
+.site-page main {
+  flex: 1;
+}
 
 .vendor-page {
   background:
@@ -84,7 +88,9 @@
   background-color: #263d3d;
 }
 
-.vendor-search::placeholder { color: #98a4b1; }
+.vendor-search::placeholder {
+  color: #98a4b1;
+}
 
 .vendor-select:focus,
 .vendor-search:focus {
@@ -277,8 +283,13 @@
   transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
-.vendor-card__contract { background: #0f4c3a; }
-.vendor-card__web { background: #6f3381; }
+.vendor-card__contract {
+  background: #0f4c3a;
+}
+
+.vendor-card__web {
+  background: #6f3381;
+}
 
 .vendor-card__contract:hover,
 .vendor-card__contract:focus-visible {
@@ -308,11 +319,101 @@
 }
 
 @keyframes vendor-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
+/* =========================================================
+   快速回到頂端
+   ========================================================= */
+
+.vendor-back-to-top {
+  --vendor-back-top-bottom: 24px;
+
+  position: fixed;
+  z-index: 1000;
+  right: 28px;
+  bottom: var(--vendor-back-top-bottom);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 54px;
+  height: 54px;
+  padding: 0;
+
+  border: 1px solid rgba(202, 219, 213, 0.33);
+  border-radius: 50%;
+  outline: none;
+
+  background: rgba(71, 101, 93, 0.95);
+  box-shadow: 0 10px 22px rgba(5, 14, 15, 0.27);
+
+  color: #eef4f1;
+  font: inherit;
+  cursor: pointer;
+
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  visibility: hidden;
+
+  transition:
+          bottom 180ms ease,
+          opacity 200ms ease,
+          transform 200ms ease,
+          visibility 200ms ease,
+          background-color 160ms ease,
+          box-shadow 160ms ease;
+
+  backdrop-filter: blur(8px);
+}
+
+.vendor-back-to-top[hidden] {
+  display: none !important;
+}
+
+.vendor-back-to-top--visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+}
+
+.vendor-back-to-top:hover {
+  background: #3e5e56;
+  box-shadow: 0 13px 27px rgba(5, 14, 15, 0.32);
+}
+
+.vendor-back-to-top:focus-visible {
+  box-shadow:
+          0 0 0 4px rgba(202, 219, 213, 0.26),
+          0 13px 27px rgba(5, 14, 15, 0.32);
+}
+
+.vendor-back-to-top:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.vendor-back-to-top__icon {
+  width: 22px;
+  height: 22px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+/* =========================================================
+   響應式設計
+   ========================================================= */
+
 @media (max-width: 960px) {
-  .vendor-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vendor-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 760px) {
@@ -321,8 +422,13 @@
     padding: 46px 18px 58px;
   }
 
-  .vendor-heading { margin-bottom: 26px; }
-  .vendor-heading h1 { font-size: clamp(1.65rem, 7vw, 2.2rem); }
+  .vendor-heading {
+    margin-bottom: 26px;
+  }
+
+  .vendor-heading h1 {
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+  }
 
   .vendor-toolbar {
     grid-template-columns: 1fr;
@@ -335,7 +441,9 @@
     white-space: normal;
   }
 
-  .vendor-card-grid { grid-template-columns: 1fr; }
+  .vendor-card-grid {
+    grid-template-columns: 1fr;
+  }
 
   .vendor-card {
     min-height: 0;
@@ -347,10 +455,23 @@
     align-items: center;
     flex-wrap: nowrap;
   }
+
+  .vendor-back-to-top {
+    right: 13px;
+    width: 49px;
+    height: 49px;
+  }
+
+  .vendor-back-to-top__icon {
+    width: 20px;
+    height: 20px;
+  }
 }
 
 @media (max-width: 400px) {
-  .vendor-card__footer { gap: 7px; }
+  .vendor-card__footer {
+    gap: 7px;
+  }
 
   .vendor-card__contract,
   .vendor-card__web {
@@ -361,11 +482,20 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vendor-loading__spinner { animation: none; }
+  .vendor-loading__spinner {
+    animation: none;
+  }
 
   .vendor-card,
   .vendor-card__contract,
-  .vendor-card__web { transition: none; }
+  .vendor-card__web,
+  .vendor-back-to-top {
+    transition: none;
+  }
+
+  .vendor-back-to-top:active {
+    transform: none;
+  }
 }
 
 .vendor-loading__image {
@@ -384,4 +514,6 @@
   gap: 12px;
 }
 
-#vendor-loading[hidden] { display: none; }
+#vendor-loading[hidden] {
+  display: none;
+}
