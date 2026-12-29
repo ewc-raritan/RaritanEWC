@@ -76,10 +76,15 @@ class SiteFooter extends HTMLElement {
           <span class="footer-tooltip" data-tooltip="GitHub Pages">
           <img src="assets/icon/github-icon.webp" alt="GitHub Logo">
           </span>
-           & 
+          
            <span class="footer-tooltip" data-tooltip="Google Apps Script">
           <img src="assets/icon/google-apps-script.webp" alt="Google Sheets Logo">
           </span> 
+          
+           <span class="footer-tooltip" data-tooltip="Google Drive">
+          <img src="assets/icon/google-drive.webp" alt="Google Drive Logo">
+          </span> 
+          
         </p>
       </footer>
     `;
